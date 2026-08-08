@@ -1,0 +1,67 @@
+<!DOCTYPE html> <html lang="ko"> <head> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1.0"> <title>륵거스에게 도착한 편지들 💌</title> <link rel="stylesheet" href="style.css"> </head> <body>
+<!-- 첫 화면 -->
+<header class="hero">
+    <div class="small-title">A LITTLE SURPRISE FOR YOU</div>
+
+    <h1>륵거스에게<br>도착한 편지들 💌</h1>
+
+    <p>
+        너를 생각하는 사람들이<br>
+        하나둘씩 편지를 남겼어.
+    </p>
+
+    <button class="start-btn" onclick="scrollToLetters()">
+        편지함 열어보기
+    </button>
+</header>
+
+
+<!-- 편지함 -->
+<main id="letters-section">
+
+    <div class="section-title">
+        <span>💌</span>
+        <h2>편지함</h2>
+        <p>봉투를 눌러서 하나씩 열어봐</p>
+    </div>
+
+    <div class="letter-grid" id="letterGrid">
+        <!-- JavaScript가 편지 봉투를 만들어줍니다 -->
+    </div>
+
+</main>
+
+
+<!-- 편지를 보여주는 팝업 -->
+<div class="modal" id="letterModal">
+
+    <div class="modal-background" onclick="closeLetter()"></div>
+
+    <div class="letter-paper">
+
+        <button class="close-btn" onclick="closeLetter()">×</button>
+
+        <div class="from" id="letterFrom"></div>
+
+        <h2 id="letterTitle"></h2>
+
+        <div class="paper-line"></div>
+
+        <div class="letter-content" id="letterContent"></div>
+
+        <div class="signature" id="letterSignature"></div>
+
+    </div>
+
+</div>
+
+
+<footer>
+    <p>Made with love for 륵거스</p>
+</footer>
+
+<script src="script.js"></script>
+<link rel="stylesheet" href="style.css">
+
+
+</body> </html>

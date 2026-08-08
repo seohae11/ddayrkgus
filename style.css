@@ -1,0 +1,456 @@
+@import url('https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Nanum+Myeongjo:wght@400;700&display=swap');
+{
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+}
+body {
+background: #f5f0e8;
+color: #3e4537;
+font-family: 'Nanum Myeongjo', serif;
+}
+/* -------------------------
+첫 화면
+------------------------- */
+
+.hero {
+min-height: 100vh;
+
+display: flex;
+flex-direction: column;
+justify-content: center;
+align-items: center;
+
+text-align: center;
+
+padding: 40px 20px;
+
+background:
+    radial-gradient(circle at 20% 20%, #ffffff88, transparent 30%),
+    radial-gradient(circle at 80% 70%, #d9e1d088, transparent 30%),
+    #f5f0e8;
+
+
+}
+.small-title {
+font-size: 12px;
+letter-spacing: 4px;
+color: #89927e;
+margin-bottom: 25px;
+}
+
+.hero h1 {
+font-size: clamp(40px, 8vw, 80px);
+line-height: 1.25;
+font-weight: 700;
+margin-bottom: 30px;
+}
+
+.hero p {
+font-size: 18px;
+line-height: 2;
+color: #777b70;
+margin-bottom: 40px;
+}
+
+.start-btn {
+border: none;
+background: #69765d;
+color: white;
+
+padding: 16px 32px;
+
+border-radius: 30px;
+
+font-family: inherit;
+font-size: 16px;
+
+cursor: pointer;
+
+transition: 0.3s;
+
+
+}
+.start-btn:hover {
+background: #505d47;
+transform: translateY(-3px);
+}
+
+/* -------------------------
+편지함
+------------------------- */
+
+#letters-section {
+min-height: 100vh;
+
+padding: 100px 30px;
+
+max-width: 1100px;
+margin: auto;
+
+
+}
+.section-title {
+text-align: center;
+margin-bottom: 70px;
+}
+
+.section-title span {
+font-size: 35px;
+}
+
+.section-title h2 {
+font-size: 40px;
+margin: 10px 0;
+}
+
+.section-title p {
+color: #8a8d83;
+}
+
+/* 편지 그리드 */
+
+.letter-grid {
+display: grid;
+
+grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+
+gap: 50px 30px;
+
+max-width: 900px;
+
+margin: auto;
+
+
+}
+/* -------------------------
+봉투
+------------------------- */
+
+.envelope-wrapper {
+display: flex;
+flex-direction: column;
+align-items: center;
+
+cursor: pointer;
+
+transition: 0.3s;
+
+
+}
+.envelope-wrapper:hover {
+transform: translateY(-10px) rotate(-1deg);
+}
+
+.envelope {
+width: 210px;
+height: 140px;
+
+position: relative;
+
+background: #e8d6bd;
+
+border-radius: 5px;
+
+box-shadow:
+    0 12px 25px rgba(70, 65, 50, 0.15);
+
+overflow: hidden;
+
+
+}
+/* 봉투 아래쪽 */
+
+.envelope::after {
+content: "";
+
+position: absolute;
+
+left: 0;
+bottom: 0;
+
+width: 0;
+height: 0;
+
+border-left: 105px solid transparent;
+border-right: 105px solid transparent;
+border-bottom: 75px solid #d8c2a3;
+
+z-index: 2;
+
+
+}
+/* 봉투 뚜껑 */
+
+.flap {
+position: absolute;
+
+top: 0;
+left: 0;
+
+width: 0;
+height: 0;
+
+border-left: 105px solid transparent;
+border-right: 105px solid transparent;
+border-top: 75px solid #cdb494;
+
+z-index: 3;
+
+
+}
+/* 봉투 안쪽 종이 */
+
+.letter-inside {
+position: absolute;
+
+left: 20px;
+right: 20px;
+
+bottom: 10px;
+
+height: 100px;
+
+background: #fffdf7;
+
+z-index: 1;
+
+padding: 15px;
+
+font-size: 13px;
+
+color: #555;
+
+transition: 0.5s;
+
+
+}
+.envelope-wrapper:hover .letter-inside {
+transform: translateY(-20px);
+}
+
+/* 이름 */
+
+.envelope-name {
+margin-top: 18px;
+
+font-size: 17px;
+
+color: #4f5748;
+
+
+}
+.envelope-number {
+margin-top: 5px;
+
+font-size: 12px;
+
+color: #999;
+
+
+}
+/* -------------------------
+팝업
+------------------------- */
+
+.modal {
+position: fixed;
+
+inset: 0;
+
+display: none;
+
+justify-content: center;
+align-items: center;
+
+z-index: 100;
+
+
+}
+.modal.active {
+display: flex;
+}
+
+.modal-background {
+position: absolute;
+
+inset: 0;
+
+background: rgba(45, 50, 42, 0.65);
+
+backdrop-filter: blur(5px);
+
+
+}
+/* 편지 종이 */
+
+.letter-paper {
+position: relative;
+
+z-index: 101;
+
+width: min(90%, 650px);
+
+max-height: 85vh;
+
+overflow-y: auto;
+
+background: #fffdf7;
+
+padding: 60px 55px;
+
+border-radius: 3px;
+
+box-shadow: 0 30px 80px rgba(0,0,0,0.3);
+
+animation: paperOpen 0.5s ease;
+
+
+}
+@keyframes paperOpen {
+
+from {
+    opacity: 0;
+    transform: scale(0.8) translateY(30px);
+}
+
+to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+}
+
+
+}
+.close-btn {
+position: absolute;
+
+right: 20px;
+top: 15px;
+
+border: none;
+
+background: none;
+
+font-size: 30px;
+
+color: #aaa;
+
+cursor: pointer;
+
+
+}
+.from {
+font-size: 14px;
+
+color: #89927e;
+
+margin-bottom: 20px;
+
+
+}
+.letter-paper h2 {
+font-size: 30px;
+
+margin-bottom: 20px;
+
+
+}
+.paper-line {
+height: 1px;
+
+background: #e6e0d5;
+
+margin-bottom: 30px;
+
+
+}
+.letter-content {
+font-family: 'Gaegu', cursive;
+
+font-size: 22px;
+
+line-height: 2;
+
+white-space: pre-line;
+
+color: #45473f;
+
+
+}
+.signature {
+margin-top: 40px;
+
+text-align: right;
+
+font-family: 'Gaegu', cursive;
+
+font-size: 20px;
+
+
+}
+/* -------------------------
+푸터
+------------------------- */
+
+footer {
+padding: 50px;
+
+text-align: center;
+
+color: #999;
+
+font-size: 13px;
+
+
+}
+/* -------------------------
+모바일
+------------------------- */
+
+@media (max-width: 600px) {
+
+.hero h1 {
+    font-size: 42px;
+}
+
+#letters-section {
+    padding: 70px 20px;
+}
+
+.letter-grid {
+    grid-template-columns: 1fr 1fr;
+
+    gap: 40px 15px;
+}
+
+.envelope {
+    width: 150px;
+    height: 100px;
+}
+
+.envelope::after {
+    border-left-width: 75px;
+    border-right-width: 75px;
+    border-bottom-width: 55px;
+}
+
+.flap {
+    border-left-width: 75px;
+    border-right-width: 75px;
+    border-top-width: 55px;
+}
+
+.letter-inside {
+    height: 75px;
+}
+
+.letter-paper {
+    padding: 50px 25px;
+}
+
+.letter-content {
+    font-size: 20px;
+}
+
+
+}
